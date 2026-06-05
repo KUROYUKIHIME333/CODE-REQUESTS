@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>CODE REQUESTS // Terminal</title>
+		<link rel="stylesheet" href="css/style.css" />
+	</head>
+	<body>
+		<header>
+			<div class="logo-title">CODE <span>REQUESTS</span> //</div>
+			<div class="system-status">
+				<span>[ SYSTEM: ONLINE ]</span><br />
+				<span style="color: var(--text-dim); font-size: 0.7rem">PROXIFIED_BACKEND: OK</span>
+			</div>
+		</header>
+
+		<main class="workspace">
+			<section class="lyoko-panel">
+				<div class="panel-title">Configuration du Terminal</div>
+
+				<div class="request-bar">
+					<select id="method-select">
+						<option value="GET">GET</option>
+						<option value="POST">POST</option>
+						<option value="PUT">PUT</option>
+						<option value="DELETE">DELETE</option>
+					</select>
+					<input type="url" id="url-input" placeholder="Entrez l'URL de l'API cible (ex: https://jsonplaceholder.typicode.com/posts)" value="https://jsonplaceholder.typicode.com/todos/1" />
+					<button class="btn-transfer" onclick="handleTransfer()">TRANSFER</button>
+				</div>
+
+				<div class="tabs-header">
+					<button class="tab-btn active" onclick="openTab(event, 'tab-headers')">HEADERS</button>
+					<button class="tab-btn" onclick="openTab(event, 'tab-body-table')">BODY (PARAMS)</button>
+					<button class="tab-btn" onclick="openTab(event, 'tab-body-raw')">BODY (RAW)</button>
+				</div>
+
+				<div id="tab-headers" class="tab-content active">
+					<div class="table-wrapper">
+						<table class="kv-table" id="table-headers">
+							<thead>
+								<tr>
+									<th>CLEF</th>
+									<th>VALEUR</th>
+									<th></th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td><input type="text" placeholder="Content-Type" value="application/json" /></td>
+									<td><input type="text" placeholder="application/json" value="application/json" /></td>
+									<td><button class="btn-remove" onclick="this.closest('tr').remove()">✕</button></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<button class="btn-action-small" onclick="addNewRow('table-headers')">+ AJOUTER EN-TÊTE</button>
+				</div>
+
+				<div id="tab-body-table" class="tab-content">
+					<div class="table-wrapper">
+						<table class="kv-table" id="table-body">
+							<thead>
+								<tr>
+									<th>PARAMÈTRE</th>
+									<th>VALEUR</th>
+									<th></th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td><input type="text" placeholder="userId" /></td>
+									<td><input type="text" placeholder="1" /></td>
+									<td><button class="btn-remove" onclick="this.closest('tr').remove()">✕</button></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<button class="btn-action-small" onclick="addNewRow('table-body')">+ AJOUTER PARAMÈTRE</button>
+				</div>
+
+				<div id="tab-body-raw" class="tab-content">
+					<textarea class="raw-textarea" id="raw-body-content" placeholder='{\n  "title": "Lyoko",\n  "body": "Xana Core"\n}'></textarea>
+				</div>
+			</section>
+
+			<section class="lyoko-panel" id="xana-module">
+				<div class="panel-title">Statut de la Liaison</div>
+				<div class="xana-loader-container">
+					<div class="xana-eye">
+						<svg class="xana-svg" viewBox="0 0 100 100">
+							<circle cx="50" cy="50" r="10" fill="var(--xana-red)" />
+							<path
+								d="M 50,15 A 35,35 0 0,0 15,50 A 35,35 0 0,0 50,85 A 35,35 0 0,0 85,50 A 35,35 0 0,0 50,15 Z M 50,25 A 25,25 0 0,1 75,50 A 25,25 0 0,1 50,75 A 25,25 0 0,1 25,50 A 25,25 0 0,1 50,25 Z"
+								fill="var(--xana-red)"
+								fill-rule="evenodd"
+							/>
+							<line x1="50" y1="5" x2="50" y2="15" stroke="var(--xana-red)" stroke-width="4" />
+							<line x1="50" y1="85" x2="50" y2="95" stroke="var(--xana-red)" stroke-width="4" />
+						</svg>
+					</div>
+					<div class="loader-text" id="loader-status-text">SUPER-CALCULATEUR EN ATTENTE</div>
+				</div>
+			</section>
+
+			<section class="lyoko-panel panel-full-width">
+				<div class="panel-title">Données Matérialisées (API Response)</div>
+				<div class="response-info">
+					<div>CODE RETOUR : <span id="status-code-display" style="color: #00ff00; font-weight: bold">---</span></div>
+					<div>LATENCE : <span id="latency-display" style="color: var(--lyoko-orange)">0 ms</span></div>
+				</div>
+				<pre class="response-box" id="response-terminal">// Connectez le terminal à une API distante pour intercepter le flux de données...</pre>
+			</section>
+		</main>
+
+		<script src="js/terminal.js"></script>
+	</body>
+</html>
