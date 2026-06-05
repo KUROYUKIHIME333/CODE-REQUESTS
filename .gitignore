@@ -1,0 +1,35 @@
+# Dépendances (Ne jamais pousser ce dossier)
+node_modules/
+jspm_packages/
+web_modules/
+
+# Compilation / Production
+dist/
+build/
+out/
+.next/
+
+# Logs et rapports d'erreurs
+logs
+*.log
+npm-debug.log*
+
+# Fichiers d'environnement / Secrets (Clés API, variables sensibles)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+
+# Cache de TypeScript et outils de build
+.tsconfig.tsbuildinfo
+.eslintcache
+.parcel-cache
+.turbo/
+
+# Fichiers système et IDE locaux (Windows / Mac / Éditeurs)
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
