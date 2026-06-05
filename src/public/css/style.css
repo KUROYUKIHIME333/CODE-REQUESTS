@@ -1,0 +1,429 @@
+:root {
+	--bg-dark: #020712;
+	--panel-bg: rgba(5, 18, 36, 0.85);
+	--panel-border: rgba(0, 242, 254, 0.35);
+	--lyoko-cyan: #00f2fe;
+	--lyoko-orange: #ff7700;
+	--xana-red: #ff2a2a;
+	--text-main: #d1f4ff;
+	--text-dim: #5c879c;
+	--font-terminal: 'Courier New', Courier, monospace;
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	background-color: var(--bg-dark);
+	color: var(--text-main);
+	font-family: var(--font-terminal);
+	min-height: 100vh;
+	padding: 15px;
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+	/* Grille numérique d'arrière-plan */
+	background-image: linear-gradient(rgba(0, 242, 254, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 242, 254, 0.02) 1px, transparent 1px);
+	background-size: 25px 25px;
+	overflow-x: hidden;
+}
+
+/* --- LOG HORIZON / LYOKO HEADER --- */
+header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	background: var(--panel-bg);
+	border: 2px solid var(--lyoko-cyan);
+	padding: 12px 20px;
+	position: relative;
+	clip-path: polygon(0 0, 97% 0, 100% 30%, 100% 100%, 3% 100%, 0 70%);
+	box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
+}
+
+.logo-title {
+	font-size: 1.4rem;
+	font-weight: bold;
+	letter-spacing: 2px;
+	color: #fff;
+	text-shadow: 0 0 10px var(--lyoko-cyan);
+}
+
+.logo-title span {
+	color: var(--lyoko-orange);
+}
+
+.system-status {
+	font-size: 0.8rem;
+	text-align: right;
+	color: var(--lyoko-orange);
+	line-height: 1.2;
+}
+
+/* --- RESPONSIVE GRID LAYOUT --- */
+.workspace {
+	display: grid;
+	grid-template-columns: 1fr; /* Mobile d'abord : une seule colonne */
+	gap: 15px;
+	width: 100%;
+}
+
+/* --- CONTAINERS SOIGNÉS (POLYMORPHES) --- */
+.lyoko-panel {
+	background: var(--panel-bg);
+	border: 1px solid var(--panel-border);
+	border-left: 4px solid var(--lyoko-cyan);
+	padding: 15px;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	box-shadow: inset 0 0 15px rgba(0, 242, 254, 0.05);
+	min-width: 0; /* Anti-débordement sur petits écrans */
+}
+
+/* Coins biseautés style interface Jérémie */
+.lyoko-panel::before {
+	content: '';
+	position: absolute;
+	top: -1px;
+	right: -1px;
+	border-width: 0 12px 12px 0;
+	border-style: solid;
+	border-color: transparent var(--bg-dark) transparent transparent;
+}
+
+.panel-title {
+	font-size: 0.9rem;
+	text-transform: uppercase;
+	color: var(--lyoko-cyan);
+	letter-spacing: 1px;
+	border-bottom: 1px dashed rgba(0, 242, 254, 0.2);
+	padding-bottom: 5px;
+}
+
+/* --- CONTROLES FORMULAIRES --- */
+.request-bar {
+	display: flex;
+	flex-direction: column; /* Stack sur mobile */
+	gap: 10px;
+}
+
+select,
+input,
+textarea,
+button {
+	background: rgba(3, 14, 30, 0.8);
+	border: 1px solid rgba(0, 242, 254, 0.4);
+	color: var(--text-main);
+	font-family: var(--font-terminal);
+	padding: 12px;
+	font-size: 0.9rem;
+	outline: none;
+	transition: all 0.25s ease;
+	min-width: 0;
+}
+
+select:focus,
+input:focus,
+textarea:focus {
+	border-color: var(--lyoko-orange);
+	box-shadow: 0 0 8px rgba(255, 119, 0, 0.3);
+}
+
+select {
+	color: var(--lyoko-orange);
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.btn-transfer {
+	background: var(--lyoko-orange);
+	color: #000;
+	font-weight: bold;
+	font-size: 1rem;
+	letter-spacing: 2px;
+	border: none;
+	cursor: pointer;
+	text-transform: uppercase;
+	padding: 12px 20px;
+	box-shadow: 0 0 10px rgba(255, 119, 0, 0.2);
+}
+
+.btn-transfer:hover {
+	background: #fff;
+	box-shadow: 0 0 15px var(--lyoko-orange);
+}
+
+/* --- INTERFACES TABLEAUX ET ONGLETS --- */
+.tabs-header {
+	display: flex;
+	gap: 5px;
+	overflow-x: auto; /* Défilement propre si trop d'onglets sur petit écran */
+	border-bottom: 1px solid rgba(0, 242, 254, 0.2);
+}
+
+.tab-btn {
+	background: transparent;
+	border: none;
+	color: var(--text-dim);
+	padding: 8px 12px;
+	cursor: pointer;
+	white-space: nowrap;
+	font-size: 0.85rem;
+}
+
+.tab-btn.active {
+	color: var(--lyoko-cyan);
+	border-bottom: 2px solid var(--lyoko-orange);
+	background: rgba(0, 242, 254, 0.05);
+}
+
+.tab-content {
+	display: none;
+}
+
+.tab-content.active {
+	display: block;
+}
+
+/* Conteneur anti-déformation des tableaux sur Mobile */
+.table-wrapper {
+	width: 100%;
+	overflow-x: auto;
+	border: 1px solid rgba(0, 242, 254, 0.1);
+	margin-bottom: 10px;
+}
+
+.kv-table {
+	width: 100%;
+	border-collapse: collapse;
+	min-width: 440px; /* Assure une largeur de saisie stable en défilement interne */
+}
+
+.kv-table th {
+	text-align: left;
+	font-size: 0.75rem;
+	color: var(--text-dim);
+	padding: 8px;
+	background: rgba(0, 0, 0, 0.2);
+}
+
+.kv-table td {
+	padding: 6px 4px;
+}
+
+.kv-table td:last-child {
+	width: 40px;
+	text-align: right;
+}
+
+.kv-table input {
+	width: 100%;
+	padding: 8px;
+	font-size: 0.85rem;
+}
+
+.btn-action-small {
+	background: transparent;
+	border: 1px dashed var(--lyoko-cyan);
+	color: var(--lyoko-cyan);
+	padding: 5px 10px;
+	font-size: 0.75rem;
+	cursor: pointer;
+	align-self: flex-start;
+}
+
+.btn-remove {
+	background: rgba(255, 42, 42, 0.1);
+	border: 1px solid var(--xana-red);
+	color: var(--xana-red);
+	padding: 5px;
+	cursor: pointer;
+}
+
+.raw-textarea {
+	width: 100%;
+	height: 120px;
+	resize: vertical;
+}
+
+/* --- LOADER DE XANA (L'ŒIL VIRTUALISATEUR) --- */
+.xana-loader-container {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 25px 20px;
+	border: 1px dashed rgba(255, 42, 42, 0.2);
+	background: rgba(255, 42, 42, 0.01);
+	position: relative;
+}
+
+.xana-eye {
+	width: 80px;
+	height: 80px;
+	position: relative;
+	transition: all 0.3s ease;
+}
+
+/* Cercles concentriques de scan */
+.xana-eye::before,
+.xana-eye::after {
+	content: '';
+	position: absolute;
+	border: 2px solid var(--xana-red);
+	border-radius: 50%;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	opacity: 0.3;
+}
+
+.xana-eye::before {
+	width: 100px;
+	height: 100px;
+	border-style: dashed;
+}
+.xana-eye::after {
+	width: 125px;
+	height: 125px;
+}
+
+/* Animation de rotation du loader actif */
+.loading .xana-eye::before {
+	animation: spin 4s linear infinite;
+	opacity: 1;
+}
+.loading .xana-eye::after {
+	animation: spinReverse 2.5s linear infinite;
+	opacity: 1;
+}
+
+/* SVG de l'œil de XANA dessiné proprement */
+.xana-svg {
+	width: 100%;
+	height: 100%;
+	fill: none;
+	stroke: var(--xana-red);
+	stroke-width: 3;
+	filter: drop-shadow(0 0 4px var(--xana-red));
+}
+
+.loader-text {
+	margin-top: 30px;
+	font-size: 0.75rem;
+	color: var(--text-dim);
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	text-align: center;
+}
+
+.loading .loader-text {
+	color: var(--xana-red);
+	animation: pulse 1s ease-in-out infinite alternate;
+}
+
+/* --- ZONE DE RÉPONSE --- */
+.response-info {
+	display: flex;
+	justify-content: space-between;
+	font-size: 0.8rem;
+	background: rgba(0, 0, 0, 0.3);
+	padding: 8px;
+	border-left: 2px solid var(--lyoko-orange);
+}
+
+.response-box {
+	width: 100%;
+	height: 280px;
+	background: #01040a;
+	border: 1px solid rgba(0, 242, 254, 0.15);
+	padding: 12px;
+	overflow: auto;
+	font-size: 0.85rem;
+	color: #8be9fd;
+	white-space: pre-wrap;
+}
+
+/* --- MEDIA QUERIES : ADAPTABILITÉ SOIGNÉE (TABLETTES & DESKTOP) --- */
+@media (min-width: 768px) {
+	body {
+		padding: 25px;
+		gap: 20px;
+	}
+
+	/* Passage en barre horizontale élégante */
+	.request-bar {
+		flex-direction: row;
+	}
+	.request-bar select {
+		width: 130px;
+	}
+	.request-bar input {
+		flex-grow: 1;
+	}
+
+	/* Grid complexe : Configuration à gauche, Loader de XANA à droite */
+	.workspace {
+		grid-template-columns: 2fr 1fr;
+		align-items: stretch;
+	}
+
+	/* La zone de réponse prend toute la largeur du bas de l'écran */
+	.panel-full-width {
+		grid-column: span 2;
+	}
+
+	.xana-loader-container {
+		height: 100%;
+	}
+	.xana-eye {
+		width: 100px;
+		height: 100px;
+	}
+	.xana-eye::before {
+		width: 120px;
+		height: 120px;
+	}
+	.xana-eye::after {
+		width: 145px;
+		height: 145px;
+	}
+}
+
+@media (min-width: 1200px) {
+	/* Ajustement pour très grands écrans */
+	.workspace {
+		grid-template-columns: 3fr 1fr;
+	}
+}
+
+/* --- ANIMATIONS --- */
+@keyframes spin {
+	0% {
+		transform: translate(-50%, -50%) rotate(0deg);
+	}
+	100% {
+		transform: translate(-50%, -50%) rotate(360deg);
+	}
+}
+@keyframes spinReverse {
+	0% {
+		transform: translate(-50%, -50%) rotate(360deg);
+	}
+	100% {
+		transform: translate(-50%, -50%) rotate(0deg);
+	}
+}
+@keyframes pulse {
+	from {
+		opacity: 0.4;
+	}
+	to {
+		opacity: 1;
+	}
+}
