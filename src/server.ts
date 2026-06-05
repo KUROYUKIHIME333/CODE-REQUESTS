@@ -33,7 +33,7 @@ app.use(express.text({ type: "*/*" }));
  */
 const rootDir = __dirname.includes("dist")
   ? path.join(__dirname, "..") // En production (dist/server.js), remonte d'un cran
-  : __dirname;                 // En développement (src/server.ts), reste dans src/
+  : __dirname; // En développement (src/server.ts), reste dans src/
 
 app.use(express.static(path.join(rootDir, "public")));
 
@@ -66,7 +66,7 @@ app.post(
         url: url,
         method: method || "GET",
         headers: cleanHeaders,
-        timeout: 10000, // Déconnexion après 10 secondes
+        timeout: 600000, // Timeout de 10minutes pour les requêtes longues
         validateStatus: () => true, // Empêche Axios de crash sur les codes 4xx/5xx
       };
 
