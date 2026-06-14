@@ -1,12 +1,12 @@
 :root {
-	--bg-dark: #020712;
-	--panel-bg: rgba(5, 18, 36, 0.85);
-	--panel-border: rgba(0, 242, 254, 0.35);
-	--lyoko-cyan: #00f2fe;
+	--bg-dark: #000000;
+	--panel-bg: rgba(4, 22, 46, 0.85);
+	--panel-border: rgba(1, 207, 218, 0.35);
+	--lyoko-cyan: #02e1ed;
 	--lyoko-orange: #ff7700;
-	--xana-red: #ff2a2a;
-	--text-main: #d1f4ff;
-	--text-dim: #5c879c;
+	--xana-red: #f81a1a;
+	--text-main: #d7f4fc;
+	--text-dim: #4a7387;
 	--font-terminal: 'Courier New', Courier, monospace;
 }
 
