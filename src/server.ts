@@ -26,23 +26,18 @@ app.use(cors());
 app.use(express.json());
 app.use(express.text({ type: "*/*" }));
 
-/**
- * AJUSTEMENT DE LA RACINE DU DOSSIER PUBLIC :
- * Si le serveur tourne depuis "dist/" (après compilation), le dossier public sera copié à la racine.
- * Si le serveur tourne depuis "src/" (via tsx watch), le dossier public est à l'intérieur de "src/".
- */
 const rootDir = __dirname.includes("dist")
-  ? path.join(__dirname, "..") // En production (dist/server.js), remonte d'un cran
-  : __dirname; // En développement (src/server.ts), reste dans src/
+  ? path.join(__dirname, "..")
+  : __dirname;
 
 app.use(express.static(path.join(rootDir, "public")));
 
-// ROUTE D'ANCRAGE EXPLICITE POUR LA RACINE
+// ROUTE D'ANCRAGE POUR LA RACINE
 app.get("/", (req: Request, res: Response) => {
   res.sendFile(path.join(rootDir, "public", "index.html"));
 });
 
-// ROUTE PROXY DE VIRTUALISATION (ANTI-CORS)
+// ROUTE PROXY (ANTI-CORS)
 app.post(
   "/api/proxy",
   async (req: Request<{}, {}, ProxyPackage>, res: Response): Promise<any> => {
@@ -61,16 +56,16 @@ app.post(
     const startTime = Date.now();
 
     try {
-      // Configuration de la requête sortante par le Supercalculateur
+      // Config requête sortante par le Supercalculateur
       const config: AxiosRequestConfig = {
         url: url,
         method: method || "GET",
         headers: cleanHeaders,
         timeout: 600000, // Timeout de 10minutes pour les requêtes longues
-        validateStatus: () => true, // Empêche Axios de crash sur les codes 4xx/5xx
+        validateStatus: () => true, // Empêche Axios de crash sur les codes 400 et 500
       };
 
-      // Injection des données de masse (body) si la méthode le permet
+      // Injection des données body si la méthode le permet
       if (body && config.method !== "GET" && config.method !== "HEAD") {
         if (typeof body === "string") {
           try {
@@ -83,11 +78,11 @@ app.post(
         }
       }
 
-      // Exécution de la requête externe (Court-circuit du CORS applicatif)
+      // Requête externe (Court-circuit du CORS applicatif)
       const apiResponse: AxiosResponse = await axios(config);
       const latency = Date.now() - startTime;
 
-      // Renvoi de la matière numérisée à l'interface graphique
+      // Renvoi à l'interface graphique
       return res.json({
         status: apiResponse.status,
         statusText: apiResponse.statusText,
@@ -107,7 +102,7 @@ app.post(
   }
 );
 
-// Matérialisation du serveur
+// Lancement serveur
 app.listen(PORT, () => {
   console.log(`===================================================`);
   console.log(`[LYOKO SUPERCOMPUTER] : ONLINE (SERVER.TS MODE)`);

@@ -1,11 +1,11 @@
 # CODE REQUESTS
 
-> *"Virtualization! Transfer Lyoko! Go!"* Welcome to the **CODE REQUESTS**, a lightweight, Full-Stack monolith application designed to destroy XANA's most vicious monster: **The Browser CORS Policy Blockade** and **Unability to test your routes before lauching an API**. 
+> *"Virtualization! Transfer Lyoko! Go!"* Welcome to the **CODE REQUESTS**, a lightweight, Full-Stack monolith application designed to destroy XANA's most vicious monster: **The Browser CORS Policy Blockade** and **Unability to test your routes before lauching an API**. (Sorry, I try my best to in the character)
 
-Built with Node.js (Express) and Axios, this application serves a sleek, responsive retro-futuristic terminal interface inspired by Jeremy Belpois' Supercomputer terminal from *Code Lyoko*. 
+Built with Node.js (Express) and Axios, this application serves a responsive retro-futuristic terminal interface inspired by Jeremy Belpois' Supercomputer terminal from *Code Lyoko*. 
 Those who know know ! The Gs !
 
-It bypasses all frontend CORS restrictions by routing your API requests directly through a server-side proxy network (an express app, nothing grandiose).
+It bypasses frontend CORS restrictions by routing the API request through a server-side proxy network (an express app, nothing grandiose).
 
 ---
 
